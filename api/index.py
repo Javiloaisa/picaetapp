@@ -175,6 +175,10 @@ def _notify_assigned(conn, today: date) -> None:
         return
 
     friday = current_friday(today)
+    if (friday - today).days > 6:
+        # Esta setmana no hi ha picaeta (festius/vacances): ja s'avisarà el
+        # dilluns de la setmana que sí que n'hi haja.
+        return
 
     with conn.cursor() as cur:
         cur.execute(

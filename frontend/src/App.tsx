@@ -384,6 +384,7 @@ export default function App() {
               <TurnCard
                 assigned={state.assigned}
                 pool={state.members.map((m) => m.name)}
+                friday={state.friday}
                 isMe={isAssigned}
                 busy={busy}
                 reminding={reminding}

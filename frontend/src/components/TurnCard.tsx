@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import type { MemberStanding } from "../types";
-import { relativeDays } from "../lib";
+import { formatDate, relativeDays } from "../lib";
 import { hotPotato, replay, rings } from "../fx";
 import { SlotName } from "./Fun";
 
 interface Props {
   assigned: MemberStanding | null;
   pool: string[]; // noms per a la ruleta del torn
+  friday: string; // ISO del pròxim divendres amb picaeta (salta festius)
   isMe: boolean;
   busy: boolean;
   reminding: boolean;
@@ -55,6 +56,7 @@ function ConfirmPass({
 export function TurnCard({
   assigned,
   pool,
+  friday,
   isMe,
   busy,
   reminding,
@@ -63,6 +65,14 @@ export function TurnCard({
   onGoVacation,
   onNotHere,
 }: Props) {
+  // Si esta setmana no hi ha picaeta (festius/vacances), el torn és per al
+  // pròxim divendres amb picaeta: ho diem amb la data en compte d'"este".
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const daysToFriday = Math.round(
+    (new Date(friday + "T00:00:00").getTime() - today.getTime()) / 86400000
+  );
+  const later = daysToFriday > 6;
   const [confirming, setConfirming] = useState<null | "self" | "other">(null);
   const card = useRef<HTMLDivElement>(null);
   const megaphone = useRef<HTMLSpanElement>(null);
@@ -101,8 +111,15 @@ export function TurnCard({
         </span>
       )}
       <p className="text-mustard font-display font-semibold tracking-wide uppercase text-xs">
-        Este divendres li toca a
+        {later
+          ? `Pròxima picaeta: divendres ${formatDate(friday)} · li toca a`
+          : "Este divendres li toca a"}
       </p>
+      {later && (
+        <p className="text-ink/60 text-sm mt-1">
+          🗓️ Fins aleshores no hi ha picaeta.
+        </p>
+      )}
       <h2 className="relative font-display text-4xl font-bold text-ink mt-1 leading-none">
         <SlotName name={assigned.name} pool={pool} />
         {isMe && (
@@ -124,8 +141,9 @@ export function TurnCard({
       {isMe ? (
         <div className="mt-6 space-y-3">
           <p className="text-ink/70 text-sm">
-            Esta setmana la portes tu. No cal marcar res: en passar el divendres
-            es dona per feta. 🫒
+            {later
+              ? `La pròxima (${formatDate(friday)}) la portes tu. No cal marcar res: en passar el divendres es dona per feta. 🫒`
+              : "Esta setmana la portes tu. No cal marcar res: en passar el divendres es dona per feta. 🫒"}
           </p>
           {confirming === "self" ? (
             <ConfirmPass

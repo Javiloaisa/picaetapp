@@ -32,6 +32,9 @@ HOLIDAYS: set[date] = {
     date(2026, 10, 12), date(2026, 12, 8), date(2026, 12, 25),
     # 2026 — locals de Benissa (Puríssima Xiqueta i Moros i Cristians)
     date(2026, 4, 27), date(2026, 6, 29),
+    # 2026 — vacances de Nadal (decisió de l'equip): no hi ha picaeta fins al
+    # 8 de gener de 2027. El 25/12 i l'1/1 ja són festius oficials.
+    date(2026, 12, 18),
     # 2027 — nacionals + autonòmics (Comunitat Valenciana)
     date(2027, 1, 1), date(2027, 1, 6), date(2027, 3, 19),
     date(2027, 3, 26), date(2027, 3, 29), date(2027, 5, 1),
