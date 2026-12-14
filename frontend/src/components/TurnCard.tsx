@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { MemberStanding } from "../types";
+import type { MemberStanding, SkippedFriday } from "../types";
 import { formatDate, relativeDays } from "../lib";
 import { hotPotato, replay, rings } from "../fx";
 import { SlotName } from "./Fun";
@@ -8,6 +8,7 @@ interface Props {
   assigned: MemberStanding | null;
   pool: string[]; // noms per a la ruleta del torn
   friday: string; // ISO del pròxim divendres amb picaeta (salta festius)
+  skipped: SkippedFriday[]; // divendres sense picaeta abans de `friday`
   isMe: boolean;
   busy: boolean;
   reminding: boolean;
@@ -57,6 +58,7 @@ export function TurnCard({
   assigned,
   pool,
   friday,
+  skipped,
   isMe,
   busy,
   reminding,
@@ -115,11 +117,20 @@ export function TurnCard({
           ? `Pròxima picaeta: divendres ${formatDate(friday)} · li toca a`
           : "Este divendres li toca a"}
       </p>
-      {later && (
-        <p className="text-ink/60 text-sm mt-1">
-          🗓️ Fins aleshores no hi ha picaeta.
-        </p>
-      )}
+      {later &&
+        (skipped.length > 0 ? (
+          <ul className="mt-2 space-y-0.5 text-sm text-ink/60">
+            {skipped.map((s) => (
+              <li key={s.date}>
+                🚫 {formatDate(s.date)}: sense picaeta · {s.reason}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-ink/60 text-sm mt-1">
+            🗓️ Fins aleshores no hi ha picaeta.
+          </p>
+        ))}
       <h2 className="relative font-display text-4xl font-bold text-ink mt-1 leading-none">
         <SlotName name={assigned.name} pool={pool} />
         {isMe && (

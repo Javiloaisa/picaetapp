@@ -25,6 +25,7 @@ from logic import (
     missing_fridays,
     order_queue,
     pick_assigned,
+    skipped_fridays,
     upcoming_picaeta_fridays,
 )
 
@@ -284,6 +285,10 @@ def _load_state(conn):
             standings, key=lambda x: (-x["count"], x["name"].lower()))],
         "declined_this_round": declined,
         "friday": _iso(friday),
+        # Divendres sense picaeta abans del pròxim que sí (amb el motiu).
+        "skipped": [
+            {"date": _iso(d), "reason": r} for d, r in skipped_fridays(today)
+        ],
         "attendance": [
             {"member_id": str(a["member_id"]), "coming": a["coming"]}
             for a in attendance

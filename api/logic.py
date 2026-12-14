@@ -44,9 +44,31 @@ HOLIDAYS: set[date] = {
 }
 
 
+# Motiu que es mostra en l'app per als divendres sense picaeta que vénen. Els
+# que no apareguen ací es mostren com a "Festiu".
+SKIP_REASONS: dict[date, str] = {
+    date(2026, 12, 18): "Dinar d'empresa 🍽️",
+    date(2026, 12, 25): "Nadal 🎄",
+    date(2027, 1, 1): "Any Nou 🥂",
+}
+
+
 def is_holiday(d: date) -> bool:
     """Eixe divendres és festiu (no hi ha picaeta)?"""
     return d in HOLIDAYS
+
+
+def skipped_fridays(today: date) -> list[tuple[date, str]]:
+    """Divendres sense picaeta des d'esta setmana fins al pròxim que sí en té,
+    amb el motiu. Buit si esta setmana hi ha picaeta."""
+    f = friday_of_week(today)
+    if f < today:
+        f += timedelta(days=7)
+    out: list[tuple[date, str]] = []
+    while is_holiday(f):
+        out.append((f, SKIP_REASONS.get(f, "Festiu")))
+        f += timedelta(days=7)
+    return out
 
 
 def friday_of_week(d: date) -> date:

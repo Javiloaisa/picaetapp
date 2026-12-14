@@ -20,12 +20,18 @@ export interface Attendance {
   coming: boolean;
 }
 
+export interface SkippedFriday {
+  date: string; // ISO
+  reason: string;
+}
+
 export interface AppState {
   assigned: MemberStanding | null;
   queue: MemberStanding[];
   members: MemberStanding[];
   declined_this_round: string[];
   friday: string; // ISO date del divendres d'esta setmana
+  skipped?: SkippedFriday[]; // divendres sense picaeta fins a `friday`
   attendance: Attendance[]; // respostes Vinc / No vinc d'eixe divendres
   history: HistoryEntry[];
 }

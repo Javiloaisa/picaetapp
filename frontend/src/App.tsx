@@ -385,6 +385,7 @@ export default function App() {
                 assigned={state.assigned}
                 pool={state.members.map((m) => m.name)}
                 friday={state.friday}
+                skipped={state.skipped ?? []}
                 isMe={isAssigned}
                 busy={busy}
                 reminding={reminding}
