@@ -17,6 +17,7 @@ import { MembersManager } from "./components/MembersManager";
 import { formatDate, waLink } from "./lib";
 import { chomp, ding, plane, replay } from "./fx";
 import { FridayBanner, OliveLoader } from "./components/Fun";
+import { BreakBanner } from "./components/BreakBanner";
 
 const POLL_MS = 6000;
 
@@ -374,7 +375,10 @@ export default function App() {
             <OliveLoader />
           ) : (
             <>
-              {new Date().getDay() === 5 && <FridayBanner />}
+              {new Date().getDay() === 5 && !state.skipped?.length && (
+                <FridayBanner />
+              )}
+              <BreakBanner skipped={state.skipped ?? []} nextFriday={state.friday} />
               {onVacation && (
                 <p className="text-ink/60 text-sm bg-navy-900/[0.04] rounded-2xl px-4 py-3">
                   🏖️ Estàs de vacances: no t'assignaran cap picaeta. Torna-hi des
@@ -385,7 +389,6 @@ export default function App() {
                 assigned={state.assigned}
                 pool={state.members.map((m) => m.name)}
                 friday={state.friday}
-                skipped={state.skipped ?? []}
                 isMe={isAssigned}
                 busy={busy}
                 reminding={reminding}

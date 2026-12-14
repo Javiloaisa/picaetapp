@@ -22,7 +22,9 @@ export interface Attendance {
 
 export interface SkippedFriday {
   date: string; // ISO
-  reason: string;
+  emoji: string;
+  title: string; // motiu: "Nadal", "Dinar d'empresa"…
+  joke: string;
 }
 
 export interface AppState {

@@ -287,7 +287,8 @@ def _load_state(conn):
         "friday": _iso(friday),
         # Divendres sense picaeta abans del pròxim que sí (amb el motiu).
         "skipped": [
-            {"date": _iso(d), "reason": r} for d, r in skipped_fridays(today)
+            {"date": _iso(d), "emoji": e, "title": t, "joke": j}
+            for d, (e, t, j) in skipped_fridays(today)
         ],
         "attendance": [
             {"member_id": str(a["member_id"]), "coming": a["coming"]}

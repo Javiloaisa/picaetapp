@@ -106,6 +106,9 @@ body {
 @keyframes fx-roll-olive { 0% { left: 0; transform: rotate(0); } 100% { left: calc(100% - 2rem); transform: rotate(720deg); } }
 @keyframes fx-dot { 0%,60%,100% { transform: translateY(0); } 30% { transform: translateY(-5px); } }
 
+/* Flocs de neu de l'avís de vacances de la picaeta. */
+@keyframes fx-snow { 0% { transform: translateY(0) translateX(0); opacity: 0; } 10% { opacity: 1; } 50% { transform: translateY(260px) translateX(12px); } 100% { transform: translateY(540px) translateX(-6px); opacity: 0; } }
+
 /* Retolador roig a l'historial. */
 @keyframes fx-scribble { from { stroke-dashoffset: 300; } to { stroke-dashoffset: 0; } }
 .fx-scribble { stroke-dasharray: 300; animation: fx-scribble .6s ease-out both; }

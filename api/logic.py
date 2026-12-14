@@ -44,13 +44,26 @@ HOLIDAYS: set[date] = {
 }
 
 
-# Motiu que es mostra en l'app per als divendres sense picaeta que vénen. Els
-# que no apareguen ací es mostren com a "Festiu".
-SKIP_REASONS: dict[date, str] = {
-    date(2026, 12, 18): "Dinar d'empresa 🍽️",
-    date(2026, 12, 25): "Nadal 🎄",
-    date(2027, 1, 1): "Any Nou 🥂",
+# Motiu (emoji, títol, gràcia) que es mostra en l'app per als divendres sense
+# picaeta que vénen. Els que no apareguen ací es mostren amb DEFAULT_SKIP.
+SKIP_REASONS: dict[date, tuple[str, str, str]] = {
+    date(2026, 12, 18): (
+        "🍽️", "Dinar de Nadal",
+        "Picaeta suspesa per dinar: ningú vol arribar a taula amb la panxa "
+        "plena d'olives. Guardeu la gana!",
+    ),
+    date(2026, 12, 25): (
+        "🎄", "Nadal",
+        "Per Nadal no hi ha picaeta: entre torró, neules i polvorons, "
+        "l'estómac ja fa hores extra.",
+    ),
+    date(2027, 1, 1): (
+        "🥂", "Any Nou",
+        "Cap d'Any sense picaeta: amb els dotze grans de raïm ja hem picat "
+        "prou per a tot l'any. I a eixes hores, mig poble encara dorm.",
+    ),
 }
+DEFAULT_SKIP = ("🛋️", "Festiu", "Hui toca sofà, no picaeta.")
 
 
 def is_holiday(d: date) -> bool:
@@ -58,15 +71,15 @@ def is_holiday(d: date) -> bool:
     return d in HOLIDAYS
 
 
-def skipped_fridays(today: date) -> list[tuple[date, str]]:
+def skipped_fridays(today: date) -> list[tuple[date, tuple[str, str, str]]]:
     """Divendres sense picaeta des d'esta setmana fins al pròxim que sí en té,
-    amb el motiu. Buit si esta setmana hi ha picaeta."""
+    amb el motiu (emoji, títol, gràcia). Buit si esta setmana hi ha picaeta."""
     f = friday_of_week(today)
     if f < today:
         f += timedelta(days=7)
-    out: list[tuple[date, str]] = []
+    out: list[tuple[date, tuple[str, str, str]]] = []
     while is_holiday(f):
-        out.append((f, SKIP_REASONS.get(f, "Festiu")))
+        out.append((f, SKIP_REASONS.get(f, DEFAULT_SKIP)))
         f += timedelta(days=7)
     return out
 

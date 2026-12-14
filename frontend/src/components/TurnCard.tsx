@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { MemberStanding, SkippedFriday } from "../types";
+import type { MemberStanding } from "../types";
 import { formatDate, relativeDays } from "../lib";
 import { hotPotato, replay, rings } from "../fx";
 import { SlotName } from "./Fun";
@@ -8,7 +8,6 @@ interface Props {
   assigned: MemberStanding | null;
   pool: string[]; // noms per a la ruleta del torn
   friday: string; // ISO del pròxim divendres amb picaeta (salta festius)
-  skipped: SkippedFriday[]; // divendres sense picaeta abans de `friday`
   isMe: boolean;
   busy: boolean;
   reminding: boolean;
@@ -58,7 +57,6 @@ export function TurnCard({
   assigned,
   pool,
   friday,
-  skipped,
   isMe,
   busy,
   reminding,
@@ -114,23 +112,9 @@ export function TurnCard({
       )}
       <p className="text-mustard font-display font-semibold tracking-wide uppercase text-xs">
         {later
-          ? `Pròxima picaeta: divendres ${formatDate(friday)} · li toca a`
+          ? `El divendres ${formatDate(friday)} li toca a`
           : "Este divendres li toca a"}
       </p>
-      {later &&
-        (skipped.length > 0 ? (
-          <ul className="mt-2 space-y-0.5 text-sm text-ink/60">
-            {skipped.map((s) => (
-              <li key={s.date}>
-                🚫 {formatDate(s.date)}: sense picaeta · {s.reason}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="text-ink/60 text-sm mt-1">
-            🗓️ Fins aleshores no hi ha picaeta.
-          </p>
-        ))}
       <h2 className="relative font-display text-4xl font-bold text-ink mt-1 leading-none">
         <SlotName name={assigned.name} pool={pool} />
         {isMe && (
@@ -153,7 +137,7 @@ export function TurnCard({
         <div className="mt-6 space-y-3">
           <p className="text-ink/70 text-sm">
             {later
-              ? `La pròxima (${formatDate(friday)}) la portes tu. No cal marcar res: en passar el divendres es dona per feta. 🫒`
+              ? `La de la tornada (${formatDate(friday)}) la portes tu. Tens temps de sobra per a anar estalviant. 💸`
               : "Esta setmana la portes tu. No cal marcar res: en passar el divendres es dona per feta. 🫒"}
           </p>
           {confirming === "self" ? (
